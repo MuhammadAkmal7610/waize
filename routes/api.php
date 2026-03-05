@@ -10,9 +10,16 @@ use App\Http\Controllers\Api\AuthenticationController;
 
 
 
-Route::group(['middleware' => 'api', 'prefix' => 'auth'], function () {
+Route::prefix('auth')->group(function () {
+
     Route::post('register', [AuthenticationController::class, 'register']);
     Route::post('login', [AuthenticationController::class, 'login']);
+
+    Route::middleware('auth:api')->group(function () {
+        Route::get('profile', [AuthenticationController::class, 'profile']);
+        Route::post('logout', [AuthenticationController::class, 'logout']);
+    });
+
 });
 
 

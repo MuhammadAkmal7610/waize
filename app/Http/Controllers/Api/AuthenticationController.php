@@ -13,38 +13,43 @@ use App\Models\User;
 
 class AuthenticationController extends Controller
 {
-    public function __construct() {
-        $this->middleware('auth:api', ['except' => ['login', 'register']]);
-    }
-
-
     public function register(Request $request) {
         $validator = Validator::make($request->all(), [
-            'name'      => 'required|string|max:255',
-            'email'     => 'required|string|email|max:255|unique:users',
-            'password'  => 'required|string|confirmed|min:6',
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'phone' => 'required|string|max:20|unique:users,phone',
+            'transportType' => 'required|in:Moto,Voiture,Velo,A_pied',
+            'city' => 'required|in:Libreville,Port-Gentil,Franceville,Oyem,Moanda',
+            'availability' => 'required|in:Plein_temps,Temps_partiel,Week_end,Soir',
+            'acceptedCharter' => 'required|accepted',
+            'password' => 'required|string|min:6|confirmed',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                'status'  => false,
+                'status' => false,
                 'message' => 'Validation Error',
-                'errors'  => $validator->errors()
+                'errors' => $validator->errors()
             ], 422);
         }
 
         $user = User::create([
-            'name'      => $request->name,
-            'email'     => $request->email,
-            'password'  => Hash::make($request->password),
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'password' => Hash::make($request->password),
+            'transportType' => $request->transportType,
+            'city' => $request->city,
+            'availability' => $request->availability,
+            'acceptedCharter' => (bool) $request->acceptedCharter,
         ]);
 
         $token = JWTAuth::fromUser($user);
 
         return response()->json([
             'status' => true,
-            'message' => 'User registered successfully',
-            'user' => $user,
+            'message' => 'Driver registered successfully',
+            'user' => $user->makeHidden(['password']),
             'token' => $token
         ], 201);
     }
@@ -52,6 +57,42 @@ class AuthenticationController extends Controller
 
 
     public function login(Request $request) {
-        
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|string|email',
+            'password' => 'required|string|min:6',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation Error',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $credentials = $request->only('email', 'password');
+
+        try {
+            if (!$token = JWTAuth::attempt($credentials)) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Invalid email or password'
+                ], 401);
+            }
+        } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Could not create token'
+            ], 500);
+        }
+
+        $user = JWTAuth::user();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Login successful',
+            'user' => $user->makeHidden(['password']),
+            'token' => $token
+        ], 200);
     }
 }

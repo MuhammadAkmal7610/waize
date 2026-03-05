@@ -12,11 +12,35 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('phone', 20)->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('transportType', [
+                'Moto',
+                'Voiture',
+                'Velo',
+                'A_pied'
+            ])->nullable();
+            $table->enum('city', [
+                'Libreville',
+                'Port-Gentil',
+                'Franceville',
+                'Oyem',
+                'Moanda'
+            ])->nullable();
+            $table->enum('availability', [
+                'Plein_temps',
+                'Temps_partiel',
+                'Week_end',
+                'Soir'
+            ])->nullable();
+            $table->boolean('acceptedCharter')->default(false);
+            $table->string('profile_image', 255)->nullable();
+            $table->string('vehicle_number', 50)->nullable();
+            $table->boolean('status')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
