@@ -1,0 +1,24 @@
+<?php
+use Illuminate\Support\Facades\Route;
+
+
+
+
+use App\Http\Controllers\Api\AuthenticationController;
+
+
+
+
+
+Route::group(['middleware' => 'api', 'prefix' => 'auth'], function () {
+    Route::post('register', [AuthenticationController::class, 'register']);
+    Route::post('login', [AuthenticationController::class, 'login']);
+});
+
+
+
+
+Route::get('/', function () {
+    return "API Working";
+});
+
