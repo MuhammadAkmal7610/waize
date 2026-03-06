@@ -109,6 +109,54 @@ class AuthenticationController extends Controller
 
 
 
+    public function update(Request $request) {
+        $user = JWTAuth::parseToken()->authenticate();
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'sometimes|string|max:255',
+            'email' => 'sometimes|string|email|max:255|unique:users,email,'.$user->id,
+            'phone' => 'sometimes|string|max:20|unique:users,phone,'.$user->id,
+            'transportType' => 'sometimes|in:Moto,Voiture,Velo,A_pied',
+            'city' => 'sometimes|in:Libreville,Port-Gentil,Franceville,Oyem,Moanda',
+            'availability' => 'sometimes|in:Plein_temps,Temps_partiel,Week_end,Soir',
+            'acceptedCharter' => 'sometimes|accepted',
+            'password' => 'sometimes|string|min:6|confirmed',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation Error',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $data = $request->only([
+            'name',
+            'email',
+            'phone',
+            'transportType',
+            'city',
+            'availability',
+            'acceptedCharter',
+        ]);
+
+        if ($request->has('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $user->update($data);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Profile updated successfully',
+            'user' => $user->makeHidden(['password']),
+        ], 200);
+    }
+
+
+
+
     public function logout(Request $request) {
         try {
             JWTAuth::parseToken()->invalidate();

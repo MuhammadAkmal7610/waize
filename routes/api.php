@@ -17,6 +17,9 @@ Route::prefix('drivers')->group(function () {
 
     Route::middleware('jwt.auth')->group(function () {
         Route::get('profile', [AuthenticationController::class, 'profile']);
+        Route::put('profile', [AuthenticationController::class, 'update']);
+
+
         Route::post('logout', [AuthenticationController::class, 'logout']);
     });
 
