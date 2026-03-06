@@ -10,22 +10,14 @@ use App\Http\Controllers\Api\AuthenticationController;
 
 
 
-Route::prefix('auth')->group(function () {
+Route::prefix('drivers')->group(function () {
 
     Route::post('register', [AuthenticationController::class, 'register']);
     Route::post('login', [AuthenticationController::class, 'login']);
 
-    Route::middleware('auth:api')->group(function () {
+    Route::middleware('jwt.auth')->group(function () {
         Route::get('profile', [AuthenticationController::class, 'profile']);
         Route::post('logout', [AuthenticationController::class, 'logout']);
     });
 
 });
-
-
-
-
-Route::get('/', function () {
-    return "API Working";
-});
-

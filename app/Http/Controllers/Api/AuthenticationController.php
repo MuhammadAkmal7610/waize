@@ -95,4 +95,34 @@ class AuthenticationController extends Controller
             'token' => $token
         ], 200);
     }
+
+
+
+    public function profile() {
+        $user = JWTAuth::parseToken()->authenticate();
+
+        return response()->json([
+            'status' => true,
+            'user' => $user->makeHidden(['password']),
+        ]);
+    }
+
+
+
+    public function logout(Request $request) {
+        try {
+            JWTAuth::parseToken()->invalidate();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Logout successful',
+            ], 200);
+
+        } catch (\Tymon\JWTAuth\Exceptions\JWTException $e) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Failed to logout, token invalid',
+            ], 401);
+        }
+    }
 }
