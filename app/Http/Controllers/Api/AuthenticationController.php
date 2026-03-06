@@ -157,6 +157,42 @@ class AuthenticationController extends Controller
 
 
 
+    public function image(Request $request) {
+        $user = JWTAuth::parseToken()->authenticate();
+
+        $validator = Validator::make($request->all(), [
+            'profile_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation Error',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        if ($user->profile_image && file_exists(public_path('uploads/drivers/'.$user->profile_image))) {
+            unlink(public_path('uploads/drivers/'.$user->profile_image));
+        }
+
+        $image = $request->file('profile_image');
+        $imageName = time().'_'.$user->id.'.'.$image->getClientOriginalExtension();
+        $image->move(public_path('uploads/drivers/'), $imageName);
+
+        $user->profile_image = $imageName;
+        $user->save();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Profile image updated successfully',
+            'profile_image' => url('uploads/drivers/'.$imageName)
+        ], 200);
+    }
+
+
+
+
     public function logout(Request $request) {
         try {
             JWTAuth::parseToken()->invalidate();
