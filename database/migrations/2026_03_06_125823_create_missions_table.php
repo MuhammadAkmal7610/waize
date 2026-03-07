@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('missions', function (Blueprint $table) {
             $table->string('id')->primary();
+            $table->unsignedBigInteger('driver_id')->nullable();
+
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('amount');
@@ -22,7 +24,7 @@ return new class extends Migration
                 'En cours',
                 'Terminé'
             ])->default('En attente');
-
+            $table->timestamp('accepted_at')->nullable();
             $table->string('time')->nullable();
             $table->string('address')->nullable();
             $table->string('pickup_location')->nullable();
@@ -32,6 +34,8 @@ return new class extends Migration
             $table->decimal('distance', 8, 2)->nullable();
             $table->decimal('delivery_fee', 10, 2)->nullable();
             $table->timestamps();
+
+            $table->foreign('driver_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

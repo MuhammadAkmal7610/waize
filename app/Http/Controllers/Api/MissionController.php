@@ -1,0 +1,75 @@
+<?php
+namespace App\Http\Controllers\Api;
+
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Mission;
+
+
+class MissionController extends Controller
+{
+    public function index() {
+        $missions = Mission::all();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mission list',
+            'data' => $missions
+        ], 200);
+    }
+
+
+
+    public function show($id) {
+        $mission = Mission::find($id);
+
+        if (!$mission) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mission not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mission Details',
+            'data' => $mission
+        ], 200);
+    }
+
+
+
+    public function accept($id) {
+        $mission = Mission::find($id);
+
+        if(!$mission) {
+            return response()->json([
+                'success'   => false,
+                'message'   => 'Mission not found'
+            ], 404);
+        }
+
+        if($mission->status !== 'En attente') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mission cannot be accepted'
+            ], 400);
+        }
+
+        $mission->status = 'En cours'; 
+        $mission->driver_id = auth()->id();  
+        $mission->accepted_at = now();       
+        $mission->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mission accepted successfully',
+            'data' => $mission
+        ]);
+    }
+
+
+
+
+}
