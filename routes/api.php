@@ -32,6 +32,7 @@ Route::middleware('auth:api')->group(function () {
     Route::get('missions', [MissionController::class, 'index']);        
     Route::get('missions/{id}', [MissionController::class, 'show']);   
     Route::post('missions/{id}/accept', [MissionController::class, 'accept']);
+    Route::post('missions/{id}/start', [MissionController::class, 'start']);
 });
 
 

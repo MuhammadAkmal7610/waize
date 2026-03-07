@@ -15,6 +15,8 @@ class Mission extends Model
         'amount',
         'status',
         'accepted_at',
+        'started_at',     
+        'completed_at',    
         'time',
         'address',
         'pickup_location',
@@ -34,6 +36,8 @@ class Mission extends Model
         'accepted_at' => 'datetime',
         'distance' => 'decimal:2',
         'delivery_fee' => 'decimal:2',
+        'started_at' => 'datetime',       
+        'completed_at' => 'datetime',   
     ];
 
 

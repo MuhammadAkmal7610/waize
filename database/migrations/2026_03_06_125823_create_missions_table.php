@@ -18,13 +18,9 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('amount');
-
-            $table->enum('status', [
-                'En attente',
-                'En cours',
-                'Terminé'
-            ])->default('En attente');
+            $table->enum('status', ['En attente','En cours','En livraison','Terminé'])->default('En attente');
             $table->timestamp('accepted_at')->nullable();
+            $table->timestamp('started_at')->nullable();
             $table->string('time')->nullable();
             $table->string('address')->nullable();
             $table->string('pickup_location')->nullable();

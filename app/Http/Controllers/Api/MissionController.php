@@ -71,5 +71,39 @@ class MissionController extends Controller
 
 
 
+    public function start($id) {
+        $mission = Mission::find($id);
+
+        if (!$mission) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mission not found'
+            ], 404);
+        }
+
+        if ($mission->status !== 'En cours') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mission cannot be started'
+            ], 400);
+        }
+
+        if ($mission->driver_id !== auth()->id()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are not assigned to this mission'
+            ], 403);
+        }
+
+        $mission->status = 'En livraison';
+        $mission->started_at = now();
+        $mission->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mission started successfully',
+            'data' => $mission
+        ], 200);
+    }
 
 }
