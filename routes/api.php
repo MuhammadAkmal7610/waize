@@ -29,10 +29,13 @@ Route::prefix('drivers')->group(function () {
 
 
 Route::middleware('auth:api')->group(function () {
+
+    //=====|| Mission Routes
     Route::get('missions', [MissionController::class, 'index']);        
     Route::get('missions/{id}', [MissionController::class, 'show']);   
     Route::post('missions/{id}/accept', [MissionController::class, 'accept']);
     Route::post('missions/{id}/start', [MissionController::class, 'start']);
+    Route::post('missions/{id}/complete', [MissionController::class, 'complete']);
 });
 
 
@@ -42,12 +45,3 @@ Route::middleware('auth:api')->group(function () {
 
 
 
-
-//=====|| Mission Routes
-// Route::get('missions', [MissionController::class, 'index']);        
-// Route::get('missions/{id}', [MissionController::class, 'show']);   
-// Route::post('/missions/{id}/accept', [MissionController::class, 'accept']);
- 
-// Route::post('missions', [MissionController::class, 'store']);       
-// Route::put('missions/{id}', [MissionController::class, 'update']);  
-// Route::delete('missions/{id}', [MissionController::class, 'destroy']);

@@ -106,4 +106,40 @@ class MissionController extends Controller
         ], 200);
     }
 
+
+    public function complete($id) {
+        $mission = Mission::find($id);
+
+        if(!$mission) {
+            return response()->json([
+                'success'   => false,
+                'message'   => 'Mission not found'
+            ], 404);
+        }
+
+        if ($mission->status !== 'En livraison') {
+            return response()->json([
+                'success'   => false,
+                'message'   => 'Mission cannot be completed',
+            ]);
+        }
+
+        if ($mission->driver_id !== auth()->id()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'you are not assigned to this mission'
+            ], 403);
+        }
+
+        $mission->status        = 'Terminé';
+        $mission->completed_at = now();
+        $mission->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Mission completed successfully',
+            'data' => $mission
+        ], 200);
+    }
+
 }
