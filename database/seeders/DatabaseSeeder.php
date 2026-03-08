@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             MissionSeeder::class,
+            EarningSeeder::class,
         ]);
     }
 }

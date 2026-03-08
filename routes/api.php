@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Api\AuthenticationController;
 use App\Http\Controllers\Api\MissionController;
+use App\Http\Controllers\Api\EarningController;
 
 
 
@@ -37,6 +38,11 @@ Route::middleware('auth:api')->group(function () {
     Route::post('missions/{id}/start', [MissionController::class, 'start']);
     Route::post('missions/{id}/complete', [MissionController::class, 'complete']);
     Route::get('/drivers/missions', [MissionController::class, 'driverMissions']);
+
+    //=====|| Earnings Routes
+    Route::get('/drivers/earnings', [EarningController::class, 'index']);
+    Route::get('/drivers/earnings/summary', [EarningController::class, 'summary']);
+    Route::get('/earnings/{id}', [EarningController::class, 'show']);
 });
 
 
