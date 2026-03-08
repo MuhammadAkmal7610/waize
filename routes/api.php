@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthenticationController;
 use App\Http\Controllers\Api\MissionController;
 use App\Http\Controllers\Api\EarningController;
+use App\Http\Controllers\Api\ChatController;
 
 
 
@@ -43,6 +44,12 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/drivers/earnings', [EarningController::class, 'index']);
     Route::get('/drivers/earnings/summary', [EarningController::class, 'summary']);
     Route::get('/earnings/{id}', [EarningController::class, 'show']);
+
+
+    //=====|| Chat Message Routes
+    Route::get('/missions/{id}/chat', [ChatController::class, 'getMissionChat']);
+    Route::post('/missions/{id}/chat', [ChatController::class, 'sendMessage']);
+    Route::get('/chat/history', [ChatController::class, 'chatHistory']);
 });
 
 

@@ -52,6 +52,7 @@ class EarningController extends Controller
         ]);
     }
 
+    
 
     public function show($id) {
         $earning = Earning::find($id);
