@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             MissionSeeder::class,
             EarningSeeder::class,
             ChatMessageSeeder::class,
+            AlertSeeder::class,
         ]);
     }
 }
