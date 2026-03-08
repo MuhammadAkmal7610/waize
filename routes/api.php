@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\AuthenticationController;
 use App\Http\Controllers\Api\MissionController;
 use App\Http\Controllers\Api\EarningController;
 use App\Http\Controllers\Api\ChatController;
+use App\Http\Controllers\Api\AlertController;
 
 
 
@@ -32,6 +33,7 @@ Route::prefix('drivers')->group(function () {
 
 Route::middleware('auth:api')->group(function () {
 
+
     //=====|| Mission Routes
     Route::get('missions', [MissionController::class, 'index']);        
     Route::get('missions/{id}', [MissionController::class, 'show']);   
@@ -39,6 +41,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('missions/{id}/start', [MissionController::class, 'start']);
     Route::post('missions/{id}/complete', [MissionController::class, 'complete']);
     Route::get('/drivers/missions', [MissionController::class, 'driverMissions']);
+
 
     //=====|| Earnings Routes
     Route::get('/drivers/earnings', [EarningController::class, 'index']);
@@ -50,6 +53,13 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/missions/{id}/chat', [ChatController::class, 'getMissionChat']);
     Route::post('/missions/{id}/chat', [ChatController::class, 'sendMessage']);
     Route::get('/chat/history', [ChatController::class, 'chatHistory']);
+
+
+    //=====|| Alert Routes
+    Route::get('/drivers/alerts', [AlertController::class, 'index']); 
+    Route::put('/drivers/alerts/{id}/read', [AlertController::class, 'markAsRead']); 
+    Route::get('/drivers/alerts/unread-count', [AlertController::class, 'unreadCount']); 
+    Route::delete('/drivers/alerts/{id}', [AlertController::class, 'destroy']); 
 });
 
 
