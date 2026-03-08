@@ -36,6 +36,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('missions/{id}/accept', [MissionController::class, 'accept']);
     Route::post('missions/{id}/start', [MissionController::class, 'start']);
     Route::post('missions/{id}/complete', [MissionController::class, 'complete']);
+    Route::get('/drivers/missions', [MissionController::class, 'driverMissions']);
 });
 
 

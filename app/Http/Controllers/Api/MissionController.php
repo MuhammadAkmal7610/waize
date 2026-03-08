@@ -142,4 +142,18 @@ class MissionController extends Controller
         ], 200);
     }
 
+
+    public function driverMissions() {
+        $driverId = auth()->id();
+
+        $missions = Mission::where('driver_id', $driverId) 
+                            ->orderBy('created_at', 'desc')
+                            ->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Driver missions fetched successfully',
+            'data' => $missions
+        ], 200);
+    }
 }
