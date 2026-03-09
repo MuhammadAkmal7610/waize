@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\EarningController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\AlertController;
 use App\Http\Controllers\Api\RouteController;
+use App\Http\Controllers\Api\DriverPaymentController;
 
 
 
@@ -66,6 +67,11 @@ Route::middleware('auth:api')->group(function () {
     //=====|| Route Routes
     Route::post('navigation/calculate', [RouteController::class, 'calculate']);
     Route::get('navigation/estimate', [RouteController::class, 'estimate']);
+
+
+    //=====|| Route Routes
+    Route::get('drivers/payments/methods', [DriverPaymentController::class, 'listMethods']);
+    Route::post('drivers/payments/methods', [DriverPaymentController::class, 'addMethod']);
+    Route::post('drivers/withdrawals', [DriverPaymentController::class, 'requestWithdrawal']);
+    Route::get('drivers/transactions', [DriverPaymentController::class, 'transactionHistory']);
 });
-
-

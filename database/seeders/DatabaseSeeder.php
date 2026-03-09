@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             EarningSeeder::class,
             AlertSeeder::class,
             RouteSeeder::class,
+            PaymentMethodSeeder::class,
             ChatMessageSeeder::class,
         ]);
     }
