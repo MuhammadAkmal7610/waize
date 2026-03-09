@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\MissionController;
 use App\Http\Controllers\Api\EarningController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\AlertController;
+use App\Http\Controllers\Api\RouteController;
 
 
 
@@ -60,12 +61,11 @@ Route::middleware('auth:api')->group(function () {
     Route::put('/drivers/alerts/{id}/read', [AlertController::class, 'markAsRead']); 
     Route::get('/drivers/alerts/unread-count', [AlertController::class, 'unreadCount']); 
     Route::delete('/drivers/alerts/{id}', [AlertController::class, 'destroy']); 
+
+
+    //=====|| Route Routes
+    Route::post('navigation/calculate', [RouteController::class, 'calculate']);
+    Route::get('navigation/estimate', [RouteController::class, 'estimate']);
 });
-
-
-
-
-
-
 
 

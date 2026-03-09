@@ -17,10 +17,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            UsersSeeder::class,
             MissionSeeder::class,
             EarningSeeder::class,
-            ChatMessageSeeder::class,
             AlertSeeder::class,
+            RouteSeeder::class,
+            ChatMessageSeeder::class,
         ]);
     }
 }
